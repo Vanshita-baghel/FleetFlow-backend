@@ -8,6 +8,7 @@ import org.springframework.stereotype.Service;
 
 import com.example.dto.TripResponseDto;
 import com.example.dto.VehicleDto;
+import com.example.entity.Owner;
 import com.example.entity.Trip;
 import com.example.entity.Vehicle;
 import com.example.repository.VehicleRepository;
@@ -24,29 +25,28 @@ public class VehicleServiceImpl implements VehicleService{
     private ModelMapper modelMapper;
 
     //crud
-    public Vehicle addVehicle(Vehicle vehicle){
+    public Vehicle addVehicle(Vehicle vehicle, Owner owner){
         if(vehicle.getStatus()==null){
             vehicle.setStatus(Status.AVAILABLE);
         }
+        vehicle.setOwner(owner);
         Vehicle savedVehicle=vehicleRepository.save(vehicle);
         return savedVehicle;
     }
 
-    public Vehicle getVehicleById(long id){
-        Vehicle vehicle= vehicleRepository.findById(id).orElseThrow(()->new RuntimeException("vehicle not found"));
+    public Vehicle getVehicleById(String id){
+        Vehicle vehicle= vehicleRepository.findByVehicleId(id).orElseThrow(()->new RuntimeException("vehicle not found"));
         return vehicle;
     }
 
-    public Vehicle updateVehicle(long id, VehicleDto updatedVehicle){
-        Vehicle vehicle= vehicleRepository.findById(id).get();
-        vehicle.setVehicleNumber(vehicle.getVehicleNumber());
-        vehicle.setType(vehicle.getType());
-        vehicleRepository.save(vehicle);
-        return vehicle;
-    }
+    // public Vehicle updateVehicle(String id, VehicleDto updatedVehicle){
+    //     Vehicle vehicle= vehicleRepository.findByVehicleId(id).get();
+    //     vehicleRepository.save(vehicle);
+    //     return vehicle;
+    // }
 
-    public String deleteVehicle(long id){
-        Vehicle vehicle= vehicleRepository.findById(id).get();
+    public String deleteVehicle(String id){
+        Vehicle vehicle= vehicleRepository.findByVehicleId(id).get();
         vehicleRepository.delete(vehicle);
         return "deleted successfully";
     }
@@ -60,18 +60,24 @@ public class VehicleServiceImpl implements VehicleService{
         return vehicleRepository.findByStatusAndCapacityGreaterThanEqual(Status.valueOf(status.trim().toUpperCase()), capacity);
     }
 
-    public Vehicle updateStatus(Long id, String newStatus){
-        Vehicle vehicle= vehicleRepository.findById(id).get();
+    public Vehicle updateStatus(String id, String newStatus){
+        Vehicle vehicle= vehicleRepository.findByVehicleId(id).get();
         vehicle.setStatus(Status.valueOf(newStatus.trim().toUpperCase()));
         return vehicleRepository.save(vehicle);
     }
 
-    public List<TripResponseDto> getAllTripsByVehicleId(Long vehicleId){
-        Vehicle vehicle= vehicleRepository.findById(vehicleId).get();
+    public List<TripResponseDto> getAllTripsByVehicleId(String vehicleId){
+        Vehicle vehicle= vehicleRepository.findByVehicleId(vehicleId).get();
         List<Trip> trips= vehicle.getTrips();
         return trips.stream()
             .map(trip-> modelMapper.map(trip, TripResponseDto.class))
             .toList();
     }
+
+    public List<Vehicle> getVehicles(Owner owner){
+        return vehicleRepository.findByOwner(owner);
+    }
+
+    
 
 }

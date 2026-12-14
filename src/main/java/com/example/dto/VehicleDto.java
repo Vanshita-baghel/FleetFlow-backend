@@ -9,9 +9,7 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 public class VehicleDto {
 
-    private Long vehicleId;
-
-    private String vehicleNumber;
+    private String vehicleId;
 
     private String type;    //mini truck, truck, container truck
 

@@ -13,5 +13,7 @@ public interface DriverRepository extends JpaRepository<Driver, Long>{
     public List<Driver> findByStatus(Status status);
 
     public int countByStatus(Status status);
+
+    public long countByOwnerId(Long id);
     
 }

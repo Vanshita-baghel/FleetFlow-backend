@@ -16,11 +16,9 @@ public class TripResponseDto {
 
     private Long tripId;
 
-    private String vehicleNumber;
+    private String vehicleId;
 
     private String driverName;
-
-    private String customerName;
 
     private String pickupLocation;
 

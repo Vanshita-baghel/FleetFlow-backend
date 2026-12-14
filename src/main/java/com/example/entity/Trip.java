@@ -37,28 +37,28 @@ public class Trip{
     @JoinColumn(name="customer_id")
     private Customer customer;
 
+    @ManyToOne
+    @JoinColumn(name = "owner_id")
+    private Owner owner;
+
     private String fromLocation;
     private String destination;
-    private String material;
     private double materialWeight;
     private Double freightAmount;
-    private Double advanceAmount;
-    private Double balanceAmount;
     private LocalDate startDate;
     private LocalDate endDate;
     private Status status;
-    private String remarks;
 
     //for vehicle tracking
     private Double destinationLatitude;
     private Double destinationLongitude;
-
-    @OneToMany(mappedBy="trip", cascade = CascadeType.ALL, orphanRemoval= true)
-    List<Payment> payments;
+    private Double currentLatitude;
+    private Double currentLongitude;
 
     public enum Status{
         ONGOING,
         COMPLETED,
-        CANCELLED
+        CANCELLED,
+        ARRIVED
     }
 }

@@ -5,11 +5,13 @@ import java.util.List;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
+import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -24,26 +26,16 @@ import jakarta.persistence.Enumerated;
 public class Vehicle{
 
     @Id
-    private Long vehicleId;
+    @NotNull(message = "vehicle id can't be null")
+    private String vehicleId;
 
-    private String vehicleNumber;
-
+    @Column(nullable = false)
     private String model;
-
-    private String type;    //mini truck, truck, container truck
 
     private double capacity;  //in tons
 
     @Enumerated(EnumType.STRING)
     private Status status;  //available, on-duty, under-maintenance
-
-    private LocalDate insuranceExpiryDate;
-
-    private LocalDate fitnessExpiryDate;
-
-    private LocalDate pollutionExpiryDate;
-
-    private String remarks;
 
     private Double currentLatitude;
 
@@ -52,6 +44,11 @@ public class Vehicle{
     @OneToMany(mappedBy = "vehicle")
     @JsonIgnore
     private List<Trip> trips;
+
+    @ManyToOne
+    @JoinColumn(name = "owner_id")
+    @JsonIgnore
+    private Owner owner;
 
     public enum Status{
         AVAILABLE,

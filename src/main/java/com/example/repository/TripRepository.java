@@ -5,6 +5,7 @@ import java.util.List;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
+import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Repository;
 import com.example.entity.Trip;
 import com.example.entity.Trip.Status;
@@ -20,13 +21,13 @@ public interface TripRepository extends JpaRepository<Trip, Long>{
 
     @Query("""
         SELECT 
-            t.vehicle.vehicleNumber,
-            t.vehicle.type,
+            t.vehicle.vehicleId,
+            t.vehicle.model,
             COUNT(t.tripId),
             SUM(t.freightAmount)
         FROM Trip t
         WHERE t.startDate BETWEEN :start AND :end
-        GROUP BY t.vehicle.vehicleNumber, t.vehicle.type
+        GROUP BY t.vehicle.vehicleId, t.vehicle.model
         """)
     List<Object[]> getBillingSummary(LocalDate start, LocalDate end);
 
@@ -37,5 +38,14 @@ public interface TripRepository extends JpaRepository<Trip, Long>{
 
     @Query("SELECT SUM(t.freightAmount) FROM Trip t WHERE t.status=com.example.entity.Trip.Status.COMPLETED " )
     public double getTotalFreight();
+
+    
+    public long countByOwnerIdAndStatus(Long id, Status status);
+
+    public List<Trip> findByOwnerEmail(String mail);
+
+    public List<Trip> findByOwnerEmailAndStatus(String mail, Trip.Status status);
+
+    public long countByOwnerEmailAndStatus(String mail, Trip.Status status);
 
 }

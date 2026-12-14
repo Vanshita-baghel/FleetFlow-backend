@@ -9,7 +9,6 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 public class BillingVehicleSummaryDto{
     private String vehicleId;
-    private String vehicleType;
     private int numTrips;
     private double totalFreight;
 }

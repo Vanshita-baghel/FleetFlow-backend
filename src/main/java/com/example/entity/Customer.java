@@ -29,10 +29,6 @@ public class Customer{
 
     private String phoneNumber;
 
-    private String gstinNumber;
-
-    private String remarks;
-
     @OneToMany(mappedBy = "customer")
     @JsonIgnore
     private List<Trip> trips;
